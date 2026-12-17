@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1Nine2Three · Bağımsız Oyun Stüdyosu</title>
+<meta name="description" content="1Nine2Three, sıcak ve keyifli mobil oyunlar yapan bağımsız bir oyun stüdyosu. İlk oyunumuz: Turşu İmparatorluğu.">
+<meta property="og:title" content="1Nine2Three · Bağımsız Oyun Stüdyosu">
+<meta property="og:description" content="Sıcak, keyifli, elde yapılmış mobil oyunlar. İlk oyunumuz: Turşu İmparatorluğu.">
+<meta property="og:image" content="https://gokhangnccn.github.io/img/tursu-tanitim.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f1420">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1420; --bg2:#151c2c; --kart:#1a2235; --cizgi:#27314a;
+  --metin:#e9edf5; --soluk:#9aa6bd;
+  --yesil:#3fbf6b; --yesil2:#2a9a52; --altin:#ffc940; --mercan:#ff6b5b; --mor:#9b7bff;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--metin);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.kap{width:min(1120px,92vw);margin:0 auto}
+h1,h2,h3,.logo{font-family:"Baloo 2",Inter,sans-serif;line-height:1.1}
+
+/* ---------- üst çubuk ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+header.dolu{background:rgba(15,20,32,.78);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--cizgi)}
+.ust{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800;letter-spacing:.3px}
+.logo .rk{display:inline-flex}
+.logo .rk b{font-weight:800}
+.logo .n1{color:var(--altin)} .logo .n2{color:var(--yesil)} .logo .n3{color:var(--mercan)}
+.isaret{width:36px;height:36px;border-radius:11px;background:conic-gradient(from 210deg,var(--altin),var(--yesil),var(--mor),var(--mercan),var(--altin));display:grid;place-items:center;box-shadow:0 6px 18px rgba(63,191,107,.25)}
+.isaret span{width:26px;height:26px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff}
+nav{display:flex;align-items:center;gap:6px}
+nav a{padding:8px 14px;border-radius:999px;color:var(--soluk);font-weight:500;font-size:15px;transition:color .2s,background .2s}
+nav a:hover{color:var(--metin);background:rgba(255,255,255,.06)}
+.dil{margin-left:6px;display:flex;border:1px solid var(--cizgi);border-radius:999px;overflow:hidden}
+.dil button{background:none;border:0;color:var(--soluk);font:600 13px Inter,sans-serif;padding:7px 12px;cursor:pointer}
+.dil button.aktif{background:var(--metin);color:var(--bg)}
+.menu-dugme{display:none;background:none;border:0;color:var(--metin);font-size:26px;cursor:pointer}
+
+/* ---------- kahraman ---------- */
+.kahraman{position:relative;padding:150px 0 90px;overflow:hidden}
+.kahraman::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 380px at 15% 20%,rgba(63,191,107,.20),transparent 70%),
+  radial-gradient(520px 360px at 85% 10%,rgba(155,123,255,.18),transparent 70%),
+  radial-gradient(500px 300px at 70% 90%,rgba(255,201,64,.12),transparent 70%);pointer-events:none}
+.izgara{position:absolute;inset:0;background-image:linear-gradient(var(--cizgi) 1px,transparent 1px),linear-gradient(90deg,var(--cizgi) 1px,transparent 1px);background-size:56px 56px;opacity:.25;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%);pointer-events:none}
+.kahraman .kap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.rozet{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:rgba(63,191,107,.12);border:1px solid rgba(63,191,107,.35);color:#9ff0bb;font-size:13px;font-weight:600}
+.rozet i{width:8px;height:8px;border-radius:50%;background:var(--yesil);box-shadow:0 0 0 4px rgba(63,191,107,.25);animation:nabiz 2s infinite}
+@keyframes nabiz{50%{box-shadow:0 0 0 8px rgba(63,191,107,0)}}
+.kahraman h1{font-size:clamp(40px,6vw,68px);font-weight:800;margin:20px 0 18px}
+.kahraman h1 em{font-style:normal;background:linear-gradient(90deg,var(--altin),var(--yesil) 55%,var(--mor));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kahraman p.alt{font-size:19px;color:var(--soluk);max-width:540px}
+.dugmeler{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.dg{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:600;font-size:16px;transition:transform .15s,box-shadow .2s,background .2s}
+.dg:hover{transform:translateY(-2px)}
+.dg.ana{background:linear-gradient(180deg,var(--yesil),var(--yesil2));color:#fff;box-shadow:0 10px 26px rgba(63,191,107,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.dg.ikinci{background:rgba(255,255,255,.06);border:1px solid var(--cizgi)}
+.dg.ikinci:hover{background:rgba(255,255,255,.1)}
+.vitrin-tel{position:relative;justify-self:center;width:min(280px,62vw)}
+.tel{border-radius:38px;padding:10px;background:linear-gradient(160deg,#2b3550,#121828);box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06) inset}
+.tel img{border-radius:30px;width:100%;height:auto}
+.vitrin-tel .yuzen{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:rgba(26,34,53,.92);backdrop-filter:blur(8px);border:1px solid var(--cizgi);box-shadow:0 14px 30px rgba(0,0,0,.4);font-size:13px;font-weight:600;white-space:nowrap;animation:yuz 5s ease-in-out infinite}
+.vitrin-tel .yuzen b{font-size:20px}
+.yuzen.y1{left:-70px;top:18%}
+.yuzen.y2{right:-60px;top:52%;animation-delay:-2.5s}
+@keyframes yuz{50%{transform:translateY(-10px)}}
+
+/* ---------- bölümler ---------- */
+section{padding:90px 0}
+.bas{max-width:640px;margin-bottom:44px}
+.ust-yazi{color:var(--yesil);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.bas h2{font-size:clamp(32px,4.4vw,46px);font-weight:800;margin:10px 0 12px}
+.bas p{color:var(--soluk);font-size:17px}
+
+/* oyun kartı */
+.oyun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#1c2a22,#16211b);border:1px solid #2b4434;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.oyun-sol{padding:44px}
+.oyun-bas{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.oyun-bas img{width:84px;height:84px;border-radius:22px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.oyun-bas h3{font-size:34px;font-weight:800}
+.oyun-bas span{color:#9fd8b2;font-size:14px;font-weight:600}
+.oyun p{color:#c4d3c9;font-size:16.5px}
+.etiketler{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
+.etiketler span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.ozellik{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:30px}
+.ozellik div{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#d6e3da}
+.ozellik div b{font-size:20px;line-height:1.2}
+.play{display:inline-flex;align-items:center;gap:12px;padding:12px 22px 12px 16px;border-radius:14px;background:#000;border:1px solid #3a3a3a;transition:transform .15s,border-color .2s}
+.play:hover{transform:translateY(-2px);border-color:#777}
+.play svg{width:30px;height:30px}
+.play small{display:block;font-size:11px;color:#bbb;letter-spacing:.4px;text-transform:uppercase}
+.play strong{display:block;font-size:19px;font-weight:600;line-height:1.1}
+.oyun-alt-link{display:inline-block;margin-left:16px;color:#9fd8b2;font-size:14px;font-weight:600}
+.oyun-alt-link:hover{text-decoration:underline}
+.oyun-sag{position:relative;background:radial-gradient(500px 400px at 50% 40%,rgba(63,191,107,.25),transparent 70%);display:flex;align-items:center;overflow:hidden}
+.serit{display:flex;gap:18px;padding:40px 30px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.serit::-webkit-scrollbar{display:none}
+.serit figure{flex:0 0 200px;scroll-snap-align:center}
+.serit img{border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.5);border:4px solid #0c120e;width:100%;height:auto;cursor:zoom-in;transition:transform .2s}
+.serit img:hover{transform:scale(1.03)}
+.serit figcaption{text-align:center;font-size:13px;color:#a9c4b2;margin-top:10px;font-weight:600}
+.ok{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(6px);z-index:2;transition:background .2s}
+.ok:hover{background:rgba(0,0,0,.8)}
+.ok.sol{left:10px} .ok.sag{right:10px}
+
+/* yakında */
+.yakinda{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.yk{position:relative;padding:28px;border-radius:var(--r);background:var(--kart);border:1px dashed #34405e;min-height:170px;overflow:hidden}
+.yk .soru{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font:800 28px "Baloo 2",sans-serif;margin-bottom:16px}
+.yk h4{font-size:18px;margin-bottom:6px}
+.yk p{color:var(--soluk);font-size:14px}
+.yk::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.05) 50%,transparent 70%);background-size:250% 100%;animation:parla 3.5s infinite}
+@keyframes parla{from{background-position:150% 0}to{background-position:-100% 0}}
+
+/* hakkımızda */
+.degerler{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.deger{padding:30px;border-radius:var(--r);background:var(--kart);border:1px solid var(--cizgi);transition:transform .2s,border-color .2s}
+.deger:hover{transform:translateY(-4px);border-color:#3a4766}
+.deger .ik{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:26px;margin-bottom:18px}
+.deger h3{font-size:22px;margin-bottom:8px}
+.deger p{color:var(--soluk);font-size:15px}
+.sayilar{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.sayi{text-align:center;padding:24px 10px;border-radius:var(--r);background:linear-gradient(180deg,#1a2235,#151c2c);border:1px solid var(--cizgi)}
+.sayi b{display:block;font:800 38px "Baloo 2",sans-serif;background:linear-gradient(90deg,var(--altin),var(--yesil));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sayi span{color:var(--soluk);font-size:14px}
+
+/* iletişim */
+.iletisim{border-radius:32px;padding:56px;text-align:center;background:
+  radial-gradient(500px 260px at 20% 0%,rgba(255,201,64,.16),transparent 70%),
+  radial-gradient(500px 260px at 80% 100%,rgba(155,123,255,.18),transparent 70%),var(--kart);border:1px solid var(--cizgi)}
+.iletisim h2{font-size:clamp(30px,4vw,42px);font-weight:800;margin-bottom:12px}
+.iletisim p{color:var(--soluk);max-width:520px;margin:0 auto 28px}
+.eposta{display:inline-flex;align-items:center;gap:12px;padding:14px 18px 14px 22px;border-radius:16px;background:var(--bg);border:1px solid var(--cizgi);font-weight:600;font-size:17px}
+.eposta button{border:0;border-radius:10px;padding:8px 12px;background:var(--metin);color:var(--bg);font:600 13px Inter,sans-serif;cursor:pointer}
+
+footer{padding:40px 0 50px;border-top:1px solid var(--cizgi);margin-top:40px;color:var(--soluk);font-size:14px}
+.alt{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.alt nav a{padding:6px 10px;font-size:14px}
+
+/* büyük görsel */
+.kutu{position:fixed;inset:0;background:rgba(5,8,14,.9);display:none;place-items:center;z-index:100;cursor:zoom-out;padding:24px}
+.kutu.acik{display:grid;animation:belir .2s}
+.kutu img{max-height:92vh;border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+@keyframes belir{from{opacity:0}}
+
+/* görünce belir */
+.gor{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.gor.tam{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .kahraman{padding:120px 0 60px}
+  .kahraman .kap{grid-template-columns:minmax(0,1fr);text-align:center}
+  .yuzen{font-size:12px!important;padding:8px 11px!important}
+  .ozellik{grid-template-columns:minmax(0,1fr)}
+  .kahraman p.alt{margin:0 auto}
+  .dugmeler{justify-content:center}
+  .yuzen.y1{left:-18px} .yuzen.y2{right:-18px}
+  .oyun{grid-template-columns:minmax(0,1fr)}
+  .serit figure{flex-basis:170px}
+  .oyun-sol{padding:30px 24px}
+  .yakinda,.degerler{grid-template-columns:1fr}
+  .sayilar{grid-template-columns:repeat(2,1fr)}
+  .iletisim{padding:40px 22px}
+  nav.ana{display:none;position:absolute;top:72px;left:4vw;right:4vw;flex-direction:column;align-items:stretch;padding:12px;border-radius:18px;background:rgba(21,28,44,.97);border:1px solid var(--cizgi);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+  nav.ana.acik{display:flex}
+  nav.ana a{padding:12px 16px}
+  .dil{margin:8px 0 0;align-self:flex-start}
+  .menu-dugme{display:block}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.gor{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="ust">
+  <div class="kap ust">
+    <a href="#" class="logo" aria-label="1Nine2Three">
+      <span class="isaret"><span>1</span></span>
+      <span class="rk"><b>1</b><b class="n1">Nine</b><b>2</b><b class="n2">Three</b></span>
+    </a>
+    <button class="menu-dugme" aria-label="Menü" onclick="document.querySelector('nav.ana').classList.toggle('acik')">☰</button>
+    <nav class="ana">
+      <a href="#oyunlar" data-tr="Oyunlar" data-en="Games">Oyunlar</a>
+      <a href="#hakkimizda" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
+      <a href="#iletisim" data-tr="İletişim" data-en="Contact">İletişim</a>
+      <div class="dil" role="group" aria-label="Dil / Language">
+        <button data-dil="tr" class="aktif">TR</button><button data-dil="en">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- KAHRAMAN -->
+<section class="kahraman">
+  <div class="izgara"></div>
+  <div class="kap">
+    <div>
+      <span class="rozet"><i></i><span data-tr="Bağımsız oyun stüdyosu" data-en="Independent game studio">Bağımsız oyun stüdyosu</span></span>
+      <h1 data-tr="Küçük stüdyo,<br><em>büyük keyif.</em>" data-en="Small studio,<br><em>big fun.</em>">Küçük stüdyo,<br><em>büyük keyif.</em></h1>
+      <p class="alt" data-tr="1Nine2Three, sıcak, renkli ve elde yapılmış mobil oyunlar geliştirir. Her pikseli özenle çizer, her dengeyi oyuncularımızı dinleyerek kurarız." data-en="1Nine2Three makes warm, colorful, handcrafted mobile games. We draw every pixel with care and tune every system by listening to our players.">1Nine2Three, sıcak, renkli ve elde yapılmış mobil oyunlar geliştirir. Her pikseli özenle çizer, her dengeyi oyuncularımızı dinleyerek kurarız.</p>
+      <div class="dugmeler">
+        <a class="dg ana" href="#oyunlar"><span data-tr="Oyunlarımızı keşfet" data-en="Explore our games">Oyunlarımızı keşfet</span> →</a>
+        <a class="dg ikinci" href="#iletisim" data-tr="Bize yaz" data-en="Get in touch">Bize yaz</a>
+      </div>
+    </div>
+    <div class="vitrin-tel">
+      <div class="tel"><img src="img/t-dukkan.jpg" alt="Turşu İmparatorluğu dükkân ekranı" width="480" height="1040"></div>
+      <div class="yuzen y1"><b>🥒</b><span data-tr="20+ turşu sebzesi" data-en="20+ pickle veggies">20+ turşu sebzesi</span></div>
+      <div class="yuzen y2"><b>✨</b><span data-tr="Gizli İskilip Turşusu" data-en="Secret İskilip Pickle">Gizli İskilip Turşusu</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- OYUNLAR -->
+<section id="oyunlar">
+  <div class="kap">
+    <div class="bas gor">
+      <span class="ust-yazi" data-tr="Oyunlarımız" data-en="Our games">Oyunlarımız</span>
+      <h2 data-tr="Elimizden çıkanlar" data-en="What we've made">Elimizden çıkanlar</h2>
+      <p data-tr="Şimdilik tek bir oyunumuz var; ama mutfakta yenileri pişiyor." data-en="Just one game for now, but more are cooking in the kitchen.">Şimdilik tek bir oyunumuz var; ama mutfakta yenileri pişiyor.</p>
+    </div>
+
+    <article class="oyun gor">
+      <div class="oyun-sol">
+        <div class="oyun-bas">
+          <img src="img/tursu-ikon.png" alt="Turşu İmparatorluğu simgesi" width="84" height="84">
+          <div>
+            <h3>Turşu İmparatorluğu</h3>
+            <span data-tr="Boşta işletme · Android" data-en="Idle tycoon · Android">Boşta işletme · Android</span>
+          </div>
+        </div>
+        <p data-tr="Mahalle bakkalındaki tek bir kavanozdan Anadolu'nun dört bir yanına yayılan bir turşu imparatorluğuna! Reçeteni kur, salamurayı ayarla, nadir ve Mitik turşuların peşine düş, şehir şehir şube aç." data-en="From a single jar in a neighborhood shop to a pickle empire across Anatolia! Craft recipes, tune your brine, chase rare and Mythic pickles, and open branches city by city.">Mahalle bakkalındaki tek bir kavanozdan Anadolu'nun dört bir yanına yayılan bir turşu imparatorluğuna! Reçeteni kur, salamurayı ayarla, nadir ve Mitik turşuların peşine düş, şehir şehir şube aç.</p>
+        <div class="etiketler">
+          <span data-tr="🫙 Reçete & salamura" data-en="🫙 Recipes & brine">🫙 Reçete & salamura</span>
+          <span data-tr="📖 Koleksiyon defteri" data-en="📖 Collection book">📖 Koleksiyon defteri</span>
+          <span data-tr="🌧️ Turşu Yağmuru mini oyunu" data-en="🌧️ Pickle Rain mini-game">🌧️ Turşu Yağmuru mini oyunu</span>
+          <span data-tr="🏆 Haftalık sıralama" data-en="🏆 Weekly leaderboard">🏆 Haftalık sıralama</span>
+        </div>
+        <div class="ozellik">
+          <div><b>🗺️</b><span data-tr="Anadolu haritasında 8 şehir, her birinin yöresel sebzesi" data-en="8 cities on the Anatolia map, each with a regional veggie">Anadolu haritasında 8 şehir, her birinin yöresel sebzesi</span></div>
+          <div><b>🍷</b><span data-tr="Yıllandırma mahzeni ve kiler" data-en="Aging cellar and pantry">Yıllandırma mahzeni ve kiler</span></div>
+          <div><b>👨‍🍳</b><span data-tr="Usta kadrosu ve atölye" data-en="Master crew and workshop">Usta kadrosu ve atölye</span></div>
+          <div><b>🤝</b><span data-tr="Komşularla hediyeleş" data-en="Trade gifts with neighbors">Komşularla hediyeleş</span></div>
+        </div>
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.gokhan.tursu" target="_blank" rel="noopener">
+          <svg viewBox="0 0 512 512" aria-hidden="true"><path fill="#00d7fe" d="M48 59c-6 6-9 16-9 28v338c0 12 3 22 9 28l2 2 190-190v-4L50 57z"/><path fill="#ffce00" d="M303 328l-63-63v-4l63-63 1 1 75 43c21 12 21 32 0 44l-75 43z"/><path fill="#ff3a44" d="M304 327l-64-64L48 455c7 8 19 9 32 1l224-129"/><path fill="#00f076" d="M304 199L80 71c-13-8-25-7-32 1l192 191z"/></svg>
+          <span><small data-tr="Hemen indir" data-en="Get it on">Hemen indir</small><strong>Google Play</strong></span>
+        </a>
+        <a class="oyun-alt-link" href="https://gokhangnccn.github.io/tursu-gizlilik/" data-tr="Gizlilik politikası →" data-en="Privacy policy →">Gizlilik politikası →</a>
+      </div>
+      <div class="oyun-sag">
+        <button class="ok sol" aria-label="Önceki" data-yon="-1">‹</button>
+        <div class="serit" id="serit">
+          <figure><img src="img/t-dukkan.jpg" alt="" loading="lazy"><figcaption data-tr="Dükkânın" data-en="Your shop">Dükkânın</figcaption></figure>
+          <figure><img src="img/t-yagmur.jpg" alt="" loading="lazy"><figcaption data-tr="Turşu Yağmuru" data-en="Pickle Rain">Turşu Yağmuru</figcaption></figure>
+          <figure><img src="img/t-defter.jpg" alt="" loading="lazy"><figcaption data-tr="Koleksiyon defteri" data-en="Collection book">Koleksiyon defteri</figcaption></figure>
+          <figure><img src="img/t-iskilip.jpg" alt="" loading="lazy"><figcaption data-tr="Efsane İskilip" data-en="Legendary İskilip">Efsane İskilip</figcaption></figure>
+          <figure><img src="img/t-atolye.jpg" alt="" loading="lazy"><figcaption data-tr="Atölye" data-en="Workshop">Atölye</figcaption></figure>
+        </div>
+        <button class="ok sag" aria-label="Sonraki" data-yon="1">›</button>
+      </div>
+    </article>
+
+    <div class="yakinda">
+      <div class="yk gor"><div class="soru" style="background:rgba(255,201,64,.14);color:var(--altin)">?</div><h4 data-tr="Yeni oyun · yakında" data-en="New game · coming soon">Yeni oyun · yakında</h4><p data-tr="Mutfakta pişiyor. Kokusu yakında gelir." data-en="Cooking in the kitchen. You'll smell it soon.">Mutfakta pişiyor. Kokusu yakında gelir.</p></div>
+      <div class="yk gor"><div class="soru" style="background:rgba(155,123,255,.14);color:var(--mor)">?</div><h4 data-tr="Yeni oyun · yakında" data-en="New game · coming soon">Yeni oyun · yakında</h4><p data-tr="Kâğıt üzerinde çizimler, ekranda ilk adımlar." data-en="Sketches on paper, first steps on screen.">Kâğıt üzerinde çizimler, ekranda ilk adımlar.</p></div>
+      <div class="yk gor"><div class="soru" style="background:rgba(255,107,91,.14);color:var(--mercan)">?</div><h4 data-tr="Senin fikrin?" data-en="Your idea?">Senin fikrin?</h4><p data-tr="Oynamak istediğin bir oyun varsa bize yaz." data-en="If there's a game you'd love to play, tell us.">Oynamak istediğin bir oyun varsa bize yaz.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HAKKIMIZDA -->
+<section id="hakkimizda">
+  <div class="kap">
+    <div class="bas gor">
+      <span class="ust-yazi" data-tr="Hakkımızda" data-en="About us">Hakkımızda</span>
+      <h2 data-tr="Oyunu oyuncuyla birlikte yaparız" data-en="We make games with our players">Oyunu oyuncuyla birlikte yaparız</h2>
+      <p data-tr="1Nine2Three Türkiye'den küçük, bağımsız bir stüdyo. Hızlı güncellemeler, dürüst denge ve sıcak bir dünya: bütün tarifimiz bu." data-en="1Nine2Three is a small, independent studio from Türkiye. Fast updates, honest balance and a warm world: that's our whole recipe.">1Nine2Three Türkiye'den küçük, bağımsız bir stüdyo. Hızlı güncellemeler, dürüst denge ve sıcak bir dünya: bütün tarifimiz bu.</p>
+    </div>
+    <div class="degerler">
+      <div class="deger gor"><div class="ik" style="background:rgba(63,191,107,.15)">🎨</div><h3 data-tr="Elde yapılmış" data-en="Handcrafted">Elde yapılmış</h3><p data-tr="Karakterler, kavanozlar, etiketler… Hepsi oyun içinde tek tek çizilir; hazır paket yok." data-en="Characters, jars, labels… all drawn one by one in-game; no asset packs.">Karakterler, kavanozlar, etiketler… Hepsi oyun içinde tek tek çizilir; hazır paket yok.</p></div>
+      <div class="deger gor"><div class="ik" style="background:rgba(255,201,64,.15)">⚖️</div><h3 data-tr="Adil oyun" data-en="Fair play">Adil oyun</h3><p data-tr="Her şey oynayarak kazanılır. Reklam izlemek isteğe bağlıdır, her zaman ödüllüdür." data-en="Everything can be earned by playing. Watching ads is optional and always rewarded.">Her şey oynayarak kazanılır. Reklam izlemek isteğe bağlıdır, her zaman ödüllüdür.</p></div>
+      <div class="deger gor"><div class="ik" style="background:rgba(155,123,255,.15)">💬</div><h3 data-tr="Dinleyen ekip" data-en="We listen">Dinleyen ekip</h3><p data-tr="Oyun içi destekten gelen her mesaj okunur; güncellemelerin çoğu oyuncu fikirlerinden doğar." data-en="Every in-game support message is read; most updates are born from player ideas.">Oyun içi destekten gelen her mesaj okunur; güncellemelerin çoğu oyuncu fikirlerinden doğar.</p></div>
+    </div>
+    <div class="sayilar gor">
+      <div class="sayi"><b>1</b><span data-tr="yayında oyun" data-en="live game">yayında oyun</span></div>
+      <div class="sayi"><b>20+</b><span data-tr="turşu sebzesi" data-en="pickle veggies">turşu sebzesi</span></div>
+      <div class="sayi"><b>8</b><span data-tr="Anadolu şehri" data-en="Anatolian cities">Anadolu şehri</span></div>
+      <div class="sayi"><b>60+</b><span data-tr="güncelleme" data-en="updates">güncelleme</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<section id="iletisim">
+  <div class="kap">
+    <div class="iletisim gor">
+      <span class="ust-yazi" data-tr="İletişim" data-en="Contact">İletişim</span>
+      <h2 data-tr="Merhaba demek için" data-en="Say hello">Merhaba demek için</h2>
+      <p data-tr="Destek, iş birliği ya da sadece bir oyun fikri. Bize e-posta at, en kısa sürede dönelim." data-en="Support, partnerships or just a game idea. Drop us an email and we'll get back soon.">Destek, iş birliği ya da sadece bir oyun fikri. Bize e-posta at, en kısa sürede dönelim.</p>
+      <div class="eposta"><a href="mailto:uzaybilimcilik@gmail.com" id="ep">uzaybilimcilik@gmail.com</a><button id="kopya" data-tr="Kopyala" data-en="Copy">Kopyala</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="kap alt">
+    <span>© <span id="yil">2026</span> 1Nine2Three · <span data-tr="Türkiye'de sevgiyle yapıldı" data-en="Made with love in Türkiye">Türkiye'de sevgiyle yapıldı</span></span>
+    <nav>
+      <a href="https://play.google.com/store/apps/details?id=com.gokhan.tursu" target="_blank" rel="noopener">Google Play</a>
+      <a href="https://gokhangnccn.github.io/tursu-gizlilik/" data-tr="Gizlilik" data-en="Privacy">Gizlilik</a>
+      <a href="#iletisim" data-tr="İletişim" data-en="Contact">İletişim</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="kutu" id="kutu"><img alt=""></div>
+
+<script>
+// üst çubuk
+const ust=document.getElementById('ust');
+const kay=()=>ust.classList.toggle('dolu',scrollY>20);addEventListener('scroll',kay,{passive:true});kay();
+document.querySelectorAll('nav.ana a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav.ana').classList.remove('acik')));
+// dil
+function dil(d){
+  document.documentElement.lang=d;
+  document.querySelectorAll('[data-'+d+']').forEach(e=>e.innerHTML=e.dataset[d]);
+  document.querySelectorAll('.dil button').forEach(b=>b.classList.toggle('aktif',b.dataset.dil===d));
+  try{localStorage.setItem('dil',d)}catch(e){}
+}
+document.querySelectorAll('.dil button').forEach(b=>b.onclick=()=>dil(b.dataset.dil));
+let kayitli=null;try{kayitli=localStorage.getItem('dil')}catch(e){}
+dil(kayitli||((navigator.language||'tr').startsWith('tr')?'tr':'en'));
+// ekran görüntüsü şeridi
+const serit=document.getElementById('serit');
+document.querySelectorAll('.ok').forEach(b=>b.onclick=()=>serit.scrollBy({left:b.dataset.yon*218,behavior:'smooth'}));
+// büyük görsel
+const kutu=document.getElementById('kutu');
+serit.querySelectorAll('img').forEach(i=>i.onclick=()=>{kutu.firstElementChild.src=i.src;kutu.classList.add('acik')});
+kutu.onclick=()=>kutu.classList.remove('acik');
+addEventListener('keydown',e=>{if(e.key==='Escape')kutu.classList.remove('acik')});
+// e-posta kopyala
+document.getElementById('kopya').onclick=function(){
+  navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('ep').textContent);
+  const eski=this.textContent;this.textContent='✓';setTimeout(()=>this.textContent=eski,1400);
+};
+// görünce belir
+const io=new IntersectionObserver(g=>g.forEach(x=>{if(x.isIntersecting){x.target.classList.add('tam');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.gor').forEach(e=>io.observe(e));
+document.getElementById('yil').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
