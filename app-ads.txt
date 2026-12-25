@@ -1,3 +1,3 @@
 # 1Nine2Three app-ads.txt
 # AdMob > Uygulamalar > Tüm uygulamaları görüntüle > app-ads.txt bölümündeki satırı aşağıya yapıştır, örn.:
-google.com, pub-5831591491577704, DIRECT, f08c47fec0942fa0
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

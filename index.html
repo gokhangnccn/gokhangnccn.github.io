@@ -3,364 +3,201 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1Nine2Three · Bağımsız Oyun Stüdyosu</title>
-<meta name="description" content="1Nine2Three, sıcak ve keyifli mobil oyunlar yapan bağımsız bir oyun stüdyosu. İlk oyunumuz: Turşu İmparatorluğu.">
-<meta property="og:title" content="1Nine2Three · Bağımsız Oyun Stüdyosu">
-<meta property="og:description" content="Sıcak, keyifli, elde yapılmış mobil oyunlar. İlk oyunumuz: Turşu İmparatorluğu.">
-<meta property="og:image" content="https://gokhangnccn.github.io/img/tursu-tanitim.jpg">
+<title>1Nine2Three · Oyun stüdyosu</title>
+<meta name="description" content="1Nine2Three, Türkiye'den bağımsız bir oyun stüdyosu. İlk oyunumuz Turşu İmparatorluğu, Google Play'de.">
+<meta property="og:title" content="1Nine2Three · Oyun stüdyosu">
+<meta property="og:description" content="19 Çorum, 23 Elazığ. Yan yana 1923. İlk oyunumuz Turşu İmparatorluğu, Google Play'de.">
+<meta property="og:image" content="https://gokhangnccn.github.io/paylasim.png">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0f1420">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C8141C">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0f1420; --bg2:#151c2c; --kart:#1a2235; --cizgi:#27314a;
-  --metin:#e9edf5; --soluk:#9aa6bd;
-  --yesil:#3fbf6b; --yesil2:#2a9a52; --altin:#ffc940; --mercan:#ff6b5b; --mor:#9b7bff;
-  --r:22px;
-}
+:root{--al:#C8141C;--murekkep:#17120F;--gri:#625B56;--hardal:#F4C33F;--cizgi:#DDD8D4;--pay:max(24px,calc((100vw - 1240px)/2))}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--metin);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-.kap{width:min(1120px,92vw);margin:0 auto}
-h1,h2,h3,.logo{font-family:"Baloo 2",Inter,sans-serif;line-height:1.1}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--murekkep);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--murekkep);outline-offset:3px}
+.al :focus-visible,.kara :focus-visible{outline-color:#fff}
 
-/* ---------- üst çubuk ---------- */
-header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
-header.dolu{background:rgba(15,20,32,.78);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--cizgi)}
-.ust{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800;letter-spacing:.3px}
-.logo .rk{display:inline-flex}
-.logo .rk b{font-weight:800}
-.logo .n1{color:var(--altin)} .logo .n2{color:var(--yesil)} .logo .n3{color:var(--mercan)}
-.isaret{width:36px;height:36px;border-radius:11px;background:conic-gradient(from 210deg,var(--altin),var(--yesil),var(--mor),var(--mercan),var(--altin));display:grid;place-items:center;box-shadow:0 6px 18px rgba(63,191,107,.25)}
-.isaret span{width:26px;height:26px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff}
-nav{display:flex;align-items:center;gap:6px}
-nav a{padding:8px 14px;border-radius:999px;color:var(--soluk);font-weight:500;font-size:15px;transition:color .2s,background .2s}
-nav a:hover{color:var(--metin);background:rgba(255,255,255,.06)}
-.dil{margin-left:6px;display:flex;border:1px solid var(--cizgi);border-radius:999px;overflow:hidden}
-.dil button{background:none;border:0;color:var(--soluk);font:600 13px Inter,sans-serif;padding:7px 12px;cursor:pointer}
-.dil button.aktif{background:var(--metin);color:var(--bg)}
-.menu-dugme{display:none;background:none;border:0;color:var(--metin);font-size:26px;cursor:pointer}
+/* üst */
+.al{background:var(--al);color:#fff}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--pay)}
+.marka{display:block;width:172px}
+header nav{display:flex;align-items:center;gap:28px;font-size:16px;font-weight:500}
+header nav a{text-decoration:none;padding:8px 0}
+header nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.dil{display:flex;gap:2px}
+.dil button{font:600 15px Archivo,sans-serif;color:#fff;background:none;border:0;min-width:40px;height:40px;cursor:pointer}
+.dil button.aktif{background:#fff;color:var(--al)}
 
-/* ---------- kahraman ---------- */
-.kahraman{position:relative;padding:150px 0 90px;overflow:hidden}
-.kahraman::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(600px 380px at 15% 20%,rgba(63,191,107,.20),transparent 70%),
-  radial-gradient(520px 360px at 85% 10%,rgba(155,123,255,.18),transparent 70%),
-  radial-gradient(500px 300px at 70% 90%,rgba(255,201,64,.12),transparent 70%);pointer-events:none}
-.izgara{position:absolute;inset:0;background-image:linear-gradient(var(--cizgi) 1px,transparent 1px),linear-gradient(90deg,var(--cizgi) 1px,transparent 1px);background-size:56px 56px;opacity:.25;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%);pointer-events:none}
-.kahraman .kap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
-.rozet{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:rgba(63,191,107,.12);border:1px solid rgba(63,191,107,.35);color:#9ff0bb;font-size:13px;font-weight:600}
-.rozet i{width:8px;height:8px;border-radius:50%;background:var(--yesil);box-shadow:0 0 0 4px rgba(63,191,107,.25);animation:nabiz 2s infinite}
-@keyframes nabiz{50%{box-shadow:0 0 0 8px rgba(63,191,107,0)}}
-.kahraman h1{font-size:clamp(40px,6vw,68px);font-weight:800;margin:20px 0 18px}
-.kahraman h1 em{font-style:normal;background:linear-gradient(90deg,var(--altin),var(--yesil) 55%,var(--mor));-webkit-background-clip:text;background-clip:text;color:transparent}
-.kahraman p.alt{font-size:19px;color:var(--soluk);max-width:540px}
-.dugmeler{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.dg{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:600;font-size:16px;transition:transform .15s,box-shadow .2s,background .2s}
-.dg:hover{transform:translateY(-2px)}
-.dg.ana{background:linear-gradient(180deg,var(--yesil),var(--yesil2));color:#fff;box-shadow:0 10px 26px rgba(63,191,107,.35),inset 0 1px 0 rgba(255,255,255,.25)}
-.dg.ikinci{background:rgba(255,255,255,.06);border:1px solid var(--cizgi)}
-.dg.ikinci:hover{background:rgba(255,255,255,.1)}
-.vitrin-tel{position:relative;justify-self:center;width:min(280px,62vw)}
-.tel{border-radius:38px;padding:10px;background:linear-gradient(160deg,#2b3550,#121828);box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06) inset}
-.tel img{border-radius:30px;width:100%;height:auto}
-.vitrin-tel .yuzen{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:rgba(26,34,53,.92);backdrop-filter:blur(8px);border:1px solid var(--cizgi);box-shadow:0 14px 30px rgba(0,0,0,.4);font-size:13px;font-weight:600;white-space:nowrap;animation:yuz 5s ease-in-out infinite}
-.vitrin-tel .yuzen b{font-size:20px}
-.yuzen.y1{left:-70px;top:18%}
-.yuzen.y2{right:-60px;top:52%;animation-delay:-2.5s}
-@keyframes yuz{50%{transform:translateY(-10px)}}
+/* 19 – amblem – 23 */
+.yil{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:clamp(28px,5vh,64px) var(--pay) 0;font-stretch:125%}
+.yil b{font-weight:900;font-size:min(21.4vw,308px);line-height:.76;letter-spacing:-.055em;font-variant-numeric:lining-nums}
+.yil b:first-of-type{margin-left:-.045em}
+.yil b:last-of-type{text-align:right;margin-right:.055em}
+.yil .amb{width:min(20vw,288px)}
+.yil small{font-size:clamp(13px,1.4vw,18px);font-weight:600;font-stretch:100%;margin-top:clamp(14px,2vw,26px)}
+.yil small:nth-of-type(2){text-align:center}.yil small:nth-of-type(3){text-align:right}
+.giris{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 64px;align-items:end;padding:clamp(48px,8vh,96px) var(--pay) clamp(48px,8vh,88px)}
+.giris h1{font-size:clamp(40px,5.6vw,76px)}
+.giris p{font-size:20px;max-width:34ch;margin-bottom:26px}
+.isin{transform-box:view-box;transform-origin:256px 238px;animation:dog .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*45ms + .1s)}
+@keyframes dog{from{transform:scale(.72);opacity:0}}
 
-/* ---------- bölümler ---------- */
-section{padding:90px 0}
-.bas{max-width:640px;margin-bottom:44px}
-.ust-yazi{color:var(--yesil);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase}
-.bas h2{font-size:clamp(32px,4.4vw,46px);font-weight:800;margin:10px 0 12px}
-.bas p{color:var(--soluk);font-size:17px}
+.play{display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:10px 24px 10px 18px;background:var(--murekkep);color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+.play svg{width:28px;height:28px}
+.play:hover{background:#000;text-decoration:underline;text-underline-offset:5px}
 
-/* oyun kartı */
-.oyun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#1c2a22,#16211b);border:1px solid #2b4434;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-.oyun-sol{padding:44px}
-.oyun-bas{display:flex;align-items:center;gap:18px;margin-bottom:22px}
-.oyun-bas img{width:84px;height:84px;border-radius:22px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
-.oyun-bas h3{font-size:34px;font-weight:800}
-.oyun-bas span{color:#9fd8b2;font-size:14px;font-weight:600}
-.oyun p{color:#c4d3c9;font-size:16.5px}
-.etiketler{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
-.etiketler span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
-.ozellik{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:30px}
-.ozellik div{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#d6e3da}
-.ozellik div b{font-size:20px;line-height:1.2}
-.play{display:inline-flex;align-items:center;gap:12px;padding:12px 22px 12px 16px;border-radius:14px;background:#000;border:1px solid #3a3a3a;transition:transform .15s,border-color .2s}
-.play:hover{transform:translateY(-2px);border-color:#777}
-.play svg{width:30px;height:30px}
-.play small{display:block;font-size:11px;color:#bbb;letter-spacing:.4px;text-transform:uppercase}
-.play strong{display:block;font-size:19px;font-weight:600;line-height:1.1}
-.oyun-alt-link{display:inline-block;margin-left:16px;color:#9fd8b2;font-size:14px;font-weight:600}
-.oyun-alt-link:hover{text-decoration:underline}
-.oyun-sag{position:relative;background:radial-gradient(500px 400px at 50% 40%,rgba(63,191,107,.25),transparent 70%);display:flex;align-items:center;overflow:hidden}
-.serit{display:flex;gap:18px;padding:40px 30px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.serit::-webkit-scrollbar{display:none}
-.serit figure{flex:0 0 200px;scroll-snap-align:center}
-.serit img{border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.5);border:4px solid #0c120e;width:100%;height:auto;cursor:zoom-in;transition:transform .2s}
-.serit img:hover{transform:scale(1.03)}
-.serit figcaption{text-align:center;font-size:13px;color:#a9c4b2;margin-top:10px;font-weight:600}
-.ok{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(6px);z-index:2;transition:background .2s}
-.ok:hover{background:rgba(0,0,0,.8)}
-.ok.sol{left:10px} .ok.sag{right:10px}
+/* oyun */
+.oyun{padding:clamp(64px,10vw,128px) 0 0}
+.oyun-ust{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 64px;padding:0 var(--pay);align-items:start}
+.ad{display:flex;gap:24px;align-items:center}
+.ad img{width:clamp(80px,10vw,132px);height:auto;flex:none;border-radius:22%}
+h2{font-size:clamp(36px,5vw,68px)}
+.ad p{color:var(--gri);margin-top:10px;font-weight:500}
+.anlat p+p{margin-top:22px}
+.serit{margin-top:clamp(40px,6vw,72px);background:var(--hardal);display:flex;gap:clamp(18px,2.4vw,36px);overflow-x:auto;padding:clamp(36px,5vw,64px) var(--pay);scroll-snap-type:x proximity;scroll-padding:0 var(--pay)}
+.serit figure{flex:0 0 clamp(224px,23vw,292px);scroll-snap-align:start}
+.serit img{width:100%;height:auto;border-radius:18px}
+.serit figcaption{font-weight:700;margin-top:16px;line-height:1.3}
+.serit figcaption span{display:block;font-weight:400;font-size:16px;margin-top:4px}
 
-/* yakında */
-.yakinda{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
-.yk{position:relative;padding:28px;border-radius:var(--r);background:var(--kart);border:1px dashed #34405e;min-height:170px;overflow:hidden}
-.yk .soru{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font:800 28px "Baloo 2",sans-serif;margin-bottom:16px}
-.yk h4{font-size:18px;margin-bottom:6px}
-.yk p{color:var(--soluk);font-size:14px}
-.yk::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.05) 50%,transparent 70%);background-size:250% 100%;animation:parla 3.5s infinite}
-@keyframes parla{from{background-position:150% 0}to{background-position:-100% 0}}
-
-/* hakkımızda */
-.degerler{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.deger{padding:30px;border-radius:var(--r);background:var(--kart);border:1px solid var(--cizgi);transition:transform .2s,border-color .2s}
-.deger:hover{transform:translateY(-4px);border-color:#3a4766}
-.deger .ik{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:26px;margin-bottom:18px}
-.deger h3{font-size:22px;margin-bottom:8px}
-.deger p{color:var(--soluk);font-size:15px}
-.sayilar{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
-.sayi{text-align:center;padding:24px 10px;border-radius:var(--r);background:linear-gradient(180deg,#1a2235,#151c2c);border:1px solid var(--cizgi)}
-.sayi b{display:block;font:800 38px "Baloo 2",sans-serif;background:linear-gradient(90deg,var(--altin),var(--yesil));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sayi span{color:var(--soluk);font-size:14px}
+/* ad hikâyesi */
+.hikaye{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px clamp(48px,8vw,120px);padding:clamp(72px,11vw,144px) var(--pay);align-items:center}
+.hikaye .amb{color:var(--al);max-width:500px;width:100%;margin:0 auto}
+.hikaye h2{margin-bottom:22px}
+.hikaye>div>p{max-width:52ch}
+dl{margin-top:36px;border-top:2px solid var(--murekkep)}
+dl div{display:grid;grid-template-columns:minmax(112px,.42fr) 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--cizgi)}
+dt{font-weight:800;color:var(--al);font-stretch:112%;line-height:1.35}
+dd{line-height:1.45}
 
 /* iletişim */
-.iletisim{border-radius:32px;padding:56px;text-align:center;background:
-  radial-gradient(500px 260px at 20% 0%,rgba(255,201,64,.16),transparent 70%),
-  radial-gradient(500px 260px at 80% 100%,rgba(155,123,255,.18),transparent 70%),var(--kart);border:1px solid var(--cizgi)}
-.iletisim h2{font-size:clamp(30px,4vw,42px);font-weight:800;margin-bottom:12px}
-.iletisim p{color:var(--soluk);max-width:520px;margin:0 auto 28px}
-.eposta{display:inline-flex;align-items:center;gap:12px;padding:14px 18px 14px 22px;border-radius:16px;background:var(--bg);border:1px solid var(--cizgi);font-weight:600;font-size:17px}
-.eposta button{border:0;border-radius:10px;padding:8px 12px;background:var(--metin);color:var(--bg);font:600 13px Inter,sans-serif;cursor:pointer}
+.kara{background:var(--murekkep);color:#fff}
+.ilet{padding:clamp(64px,9vw,120px) var(--pay) 48px}
+.ilet h2{max-width:16ch}
+.ilet p{max-width:46ch;margin:20px 0 32px;color:#D5CFCA}
+.posta{display:inline-block;font-weight:700;font-size:clamp(20px,3.4vw,42px);font-stretch:112%;letter-spacing:-.02em;text-decoration-thickness:3px;text-underline-offset:.2em;overflow-wrap:anywhere}
+.posta:hover{color:var(--hardal)}
+footer{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;padding:28px var(--pay) 36px;font-size:16px;color:#D5CFCA}
+footer .simge{width:40px;color:#fff}
+footer nav{display:flex;gap:26px;flex-wrap:wrap}
 
-footer{padding:40px 0 50px;border-top:1px solid var(--cizgi);margin-top:40px;color:var(--soluk);font-size:14px}
-.alt{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.alt nav a{padding:6px 10px;font-size:14px}
-
-/* büyük görsel */
-.kutu{position:fixed;inset:0;background:rgba(5,8,14,.9);display:none;place-items:center;z-index:100;cursor:zoom-out;padding:24px}
-.kutu.acik{display:grid;animation:belir .2s}
-.kutu img{max-height:92vh;border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-@keyframes belir{from{opacity:0}}
-
-/* görünce belir */
-.gor{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.gor.tam{opacity:1;transform:none}
-
-@media (max-width:900px){
-  .kahraman{padding:120px 0 60px}
-  .kahraman .kap{grid-template-columns:minmax(0,1fr);text-align:center}
-  .yuzen{font-size:12px!important;padding:8px 11px!important}
-  .ozellik{grid-template-columns:minmax(0,1fr)}
-  .kahraman p.alt{margin:0 auto}
-  .dugmeler{justify-content:center}
-  .yuzen.y1{left:-18px} .yuzen.y2{right:-18px}
-  .oyun{grid-template-columns:minmax(0,1fr)}
-  .serit figure{flex-basis:170px}
-  .oyun-sol{padding:30px 24px}
-  .yakinda,.degerler{grid-template-columns:1fr}
-  .sayilar{grid-template-columns:repeat(2,1fr)}
-  .iletisim{padding:40px 22px}
-  nav.ana{display:none;position:absolute;top:72px;left:4vw;right:4vw;flex-direction:column;align-items:stretch;padding:12px;border-radius:18px;background:rgba(21,28,44,.97);border:1px solid var(--cizgi);box-shadow:0 20px 40px rgba(0,0,0,.5)}
-  nav.ana.acik{display:flex}
-  nav.ana a{padding:12px 16px}
-  .dil{margin:8px 0 0;align-self:flex-start}
-  .menu-dugme{display:block}
+@media (max-width:820px){
+  body{font-size:17px}
+  header nav a{display:none}
+  .marka{width:150px}
+  .giris,.oyun-ust,.hikaye{grid-template-columns:minmax(0,1fr)}
+  .giris p{font-size:18px}
+  
+  .ad{gap:16px}.ad img{width:clamp(60px,18vw,110px)}.ad h2{font-size:min(7.2vw,54px)}
+  .play{width:100%;max-width:420px;justify-content:center}
+  .hikaye .amb{max-width:300px;margin:0}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.gor{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.isin{animation:none}}
 </style>
 </head>
 <body>
 
-<header id="ust">
-  <div class="kap ust">
-    <a href="#" class="logo" aria-label="1Nine2Three">
-      <span class="isaret"><span>1</span></span>
-      <span class="rk"><b>1</b><b class="n1">Nine</b><b>2</b><b class="n2">Three</b></span>
-    </a>
-    <button class="menu-dugme" aria-label="Menü" onclick="document.querySelector('nav.ana').classList.toggle('acik')">☰</button>
-    <nav class="ana">
-      <a href="#oyunlar" data-tr="Oyunlar" data-en="Games">Oyunlar</a>
-      <a href="#hakkimizda" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
-      <a href="#iletisim" data-tr="İletişim" data-en="Contact">İletişim</a>
-      <div class="dil" role="group" aria-label="Dil / Language">
-        <button data-dil="tr" class="aktif">TR</button><button data-dil="en">EN</button>
-      </div>
-    </nav>
-  </div>
-</header>
-
 <main>
-<!-- KAHRAMAN -->
-<section class="kahraman">
-  <div class="izgara"></div>
-  <div class="kap">
+<div class="al">
+  <header>
+    <a class="marka" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -150 1558.4004 155" fill="currentColor" role="img" aria-label="1Nine2Three"><path d="M14.0 -0.0 L14.0 -33.6 L57.6 -33.6 L57.6 -93.0 L14.0 -93.0 L14.0 -116.2 Q25.8 -116.8 39.2 -120.0 Q52.6 -123.2 65.4 -128.0 Q78.2 -132.8 88.0 -137.8 L102.4 -137.8 L102.4 -33.6 L142.2 -33.6 L142.2 -0.0 L14.0 -0.0 ZM162.6 0.0 L162.6 -137.4 L194.4 -137.4 L268.0 -68.4 Q270.2 -66.6 273.5 -63.2 Q276.8 -59.8 280.4 -56.1 Q284.0 -52.4 286.6 -49.6 L288.4 -49.6 Q288.2 -53.6 287.9 -59.6 Q287.6 -65.6 287.6 -69.6 L287.6 -137.4 L320.6 -137.4 L320.6 0.0 L289.4 0.0 L216.4 -69.0 Q211.2 -73.8 205.6 -79.6 Q200.0 -85.4 196.6 -89.0 L195.0 -89.0 Q195.2 -86.4 195.4 -80.2 Q195.6 -74.0 195.6 -66.2 L195.6 0.0 L162.6 0.0 ZM352.8 -121.6 L352.8 -144.8 L384.0 -144.8 L384.0 -121.6 L352.8 -121.6 ZM352.8 0.0 L352.8 -105.4 L384.0 -105.4 L384.0 0.0 L352.8 0.0 ZM411.6 0.0 L411.6 -105.4 L436.8 -105.4 L439.0 -87.6 L440.8 -87.6 Q446.6 -95.2 453.9 -99.6 Q461.2 -104.0 469.5 -105.9 Q477.8 -107.8 485.8 -107.8 Q500.8 -107.8 510.9 -103.1 Q521.0 -98.4 526.0 -88.8 Q531.0 -79.2 531.0 -64.6 L531.0 0.0 L499.8 0.0 L499.8 -59.6 Q499.8 -65.8 498.0 -70.3 Q496.2 -74.8 493.0 -77.6 Q489.8 -80.4 485.1 -81.7 Q480.4 -83.0 474.6 -83.0 Q466.2 -83.0 459.0 -79.5 Q451.8 -76.0 447.3 -69.9 Q442.8 -63.8 442.8 -55.6 L442.8 0.0 L411.6 0.0 ZM621.6 2.4 Q600.6 2.4 585.4 -3.5 Q570.2 -9.4 561.9 -21.6 Q553.6 -33.8 553.6 -52.6 Q553.6 -71.0 561.7 -83.3 Q569.8 -95.6 584.9 -101.7 Q600.0 -107.8 620.4 -107.8 Q641.8 -107.8 656.6 -101.8 Q671.4 -95.8 679.0 -84.0 Q686.6 -72.2 686.6 -54.8 L686.6 -45.6 L586.4 -45.6 Q587.0 -36.4 591.4 -30.7 Q595.8 -25.0 603.7 -22.4 Q611.6 -19.8 622.2 -19.8 Q627.0 -19.8 632.3 -20.9 Q637.6 -22.0 642.3 -24.0 Q647.0 -26.0 650.2 -29.1 Q653.4 -32.2 653.8 -36.6 L685.8 -36.6 Q685.8 -28.2 681.4 -21.0 Q677.0 -13.8 668.6 -8.6 Q660.2 -3.4 648.3 -0.5 Q636.4 2.4 621.6 2.4 ZM586.6 -64.6 L653.2 -64.6 Q653.2 -69.8 650.8 -73.7 Q648.4 -77.6 643.9 -80.3 Q639.4 -83.0 633.6 -84.3 Q627.8 -85.6 621.0 -85.6 Q611.2 -85.6 603.7 -83.1 Q596.2 -80.6 591.9 -75.9 Q587.6 -71.2 586.6 -64.6 ZM703.8 0.0 L703.8 -9.8 Q703.8 -19.6 708.9 -27.6 Q714.0 -35.6 722.4 -42.3 Q730.8 -49.0 740.6 -55.0 Q750.4 -61.0 760.0 -67.0 Q769.6 -73.0 778.1 -77.8 Q786.6 -82.6 791.9 -87.3 Q797.2 -92.0 797.2 -97.2 Q797.2 -101.2 794.8 -104.4 Q792.4 -107.6 787.2 -109.4 Q782.0 -111.2 773.2 -111.2 Q765.4 -111.2 759.9 -108.8 Q754.4 -106.4 751.5 -102.3 Q748.6 -98.2 748.6 -93.0 L748.6 -89.0 L704.4 -89.0 Q704.2 -90.2 704.2 -91.3 Q704.2 -92.4 704.2 -93.4 Q704.2 -107.6 712.4 -118.0 Q720.6 -128.4 737.0 -134.2 Q753.4 -140.0 778.0 -140.0 Q793.4 -140.0 805.6 -137.4 Q817.8 -134.8 826.5 -129.6 Q835.2 -124.4 839.8 -116.6 Q844.4 -108.8 844.4 -98.6 Q844.4 -89.0 839.0 -81.0 Q833.6 -73.0 824.8 -66.3 Q816.0 -59.6 805.8 -54.1 Q795.6 -48.6 785.8 -44.0 Q783.0 -42.8 779.6 -41.2 Q776.2 -39.6 773.0 -38.1 Q769.8 -36.6 767.6 -35.4 L846.2 -35.4 L846.2 0.0 L703.8 0.0 ZM919.4 0.0 L919.4 -108.2 L858.8 -108.2 L858.8 -137.4 L1014.2 -137.4 L1014.2 -108.2 L953.8 -108.2 L953.8 0.0 L919.4 0.0 ZM1033.2 0.0 L1033.2 -144.8 L1064.4 -144.8 L1064.4 -91.4 L1066.0 -91.4 Q1071.4 -97.6 1078.3 -101.2 Q1085.2 -104.8 1092.7 -106.3 Q1100.2 -107.8 1107.4 -107.8 Q1122.4 -107.8 1132.5 -103.1 Q1142.6 -98.4 1147.6 -88.8 Q1152.6 -79.2 1152.6 -64.6 L1152.6 0.0 L1121.4 0.0 L1121.4 -59.6 Q1121.4 -65.8 1119.6 -70.3 Q1117.8 -74.8 1114.6 -77.6 Q1111.4 -80.4 1106.7 -81.7 Q1102.0 -83.0 1096.2 -83.0 Q1087.8 -83.0 1080.6 -79.5 Q1073.4 -76.0 1068.9 -69.9 Q1064.4 -63.8 1064.4 -55.6 L1064.4 0.0 L1033.2 0.0 ZM1179.6 0.0 L1179.6 -105.4 L1204.8 -105.4 L1207.0 -87.2 L1208.6 -87.2 Q1211.2 -93.0 1215.7 -97.7 Q1220.2 -102.4 1226.4 -105.1 Q1232.6 -107.8 1240.4 -107.8 Q1244.0 -107.8 1247.6 -107.3 Q1251.2 -106.8 1254.2 -105.8 L1254.2 -79.6 L1238.8 -79.6 Q1231.2 -79.6 1225.9 -77.1 Q1220.6 -74.6 1217.3 -70.3 Q1214.0 -66.0 1212.4 -60.7 Q1210.8 -55.4 1210.8 -49.6 L1210.8 0.0 L1179.6 0.0 ZM1334.2 2.4 Q1313.2 2.4 1298.0 -3.5 Q1282.8 -9.4 1274.5 -21.6 Q1266.2 -33.8 1266.2 -52.6 Q1266.2 -71.0 1274.3 -83.3 Q1282.4 -95.6 1297.5 -101.7 Q1312.6 -107.8 1333.0 -107.8 Q1354.4 -107.8 1369.2 -101.8 Q1384.0 -95.8 1391.6 -84.0 Q1399.2 -72.2 1399.2 -54.8 L1399.2 -45.6 L1299.0 -45.6 Q1299.6 -36.4 1304.0 -30.7 Q1308.4 -25.0 1316.3 -22.4 Q1324.2 -19.8 1334.8 -19.8 Q1339.6 -19.8 1344.9 -20.9 Q1350.2 -22.0 1354.9 -24.0 Q1359.6 -26.0 1362.8 -29.1 Q1366.0 -32.2 1366.4 -36.6 L1398.4 -36.6 Q1398.4 -28.2 1394.0 -21.0 Q1389.6 -13.8 1381.2 -8.6 Q1372.8 -3.4 1360.9 -0.5 Q1349.0 2.4 1334.2 2.4 ZM1299.2 -64.6 L1365.8 -64.6 Q1365.8 -69.8 1363.4 -73.7 Q1361.0 -77.6 1356.5 -80.3 Q1352.0 -83.0 1346.2 -84.3 Q1340.4 -85.6 1333.6 -85.6 Q1323.8 -85.6 1316.3 -83.1 Q1308.8 -80.6 1304.5 -75.9 Q1300.2 -71.2 1299.2 -64.6 ZM1486.0 2.4 Q1465.0 2.4 1449.8 -3.5 Q1434.6 -9.4 1426.3 -21.6 Q1418.0 -33.8 1418.0 -52.6 Q1418.0 -71.0 1426.1 -83.3 Q1434.2 -95.6 1449.3 -101.7 Q1464.4 -107.8 1484.8 -107.8 Q1506.2 -107.8 1521.0 -101.8 Q1535.8 -95.8 1543.4 -84.0 Q1551.0 -72.2 1551.0 -54.8 L1551.0 -45.6 L1450.8 -45.6 Q1451.4 -36.4 1455.8 -30.7 Q1460.2 -25.0 1468.1 -22.4 Q1476.0 -19.8 1486.6 -19.8 Q1491.4 -19.8 1496.7 -20.9 Q1502.0 -22.0 1506.7 -24.0 Q1511.4 -26.0 1514.6 -29.1 Q1517.8 -32.2 1518.2 -36.6 L1550.2 -36.6 Q1550.2 -28.2 1545.8 -21.0 Q1541.4 -13.8 1533.0 -8.6 Q1524.6 -3.4 1512.7 -0.5 Q1500.8 2.4 1486.0 2.4 ZM1451.0 -64.6 L1517.6 -64.6 Q1517.6 -69.8 1515.2 -73.7 Q1512.8 -77.6 1508.3 -80.3 Q1503.8 -83.0 1498.0 -84.3 Q1492.2 -85.6 1485.4 -85.6 Q1475.6 -85.6 1468.1 -83.1 Q1460.6 -80.6 1456.3 -75.9 Q1452.0 -71.2 1451.0 -64.6 Z"/></svg></a>
+    <nav>
+      <a href="#oyun" data-en="Our game">Oyunumuz</a>
+      <a href="#ad" data-en="Our name">Adımız</a>
+      <a href="#iletisim" data-en="Contact">İletişim</a>
+      <div class="dil" role="group" aria-label="Dil / Language"><button data-dil="tr" class="aktif">TR</button><button data-dil="en">EN</button></div>
+    </nav>
+  </header>
+  
+  <div class="yil">
+    <b>19</b><div class="amb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 512 524" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M82 238a174 174 0 1 0 348 0a174 174 0 1 0 -348 0ZM128 238a128 128 0 1 0 256 0a128 128 0 1 0 -256 0ZM247 87a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM287.74 92.6a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM325.46 108.98a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM357.36 134.93a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM381.07 168.53a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM394.84 207.28a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM397.65 248.3a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM389.28 288.57a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM370.36 325.08a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM342.29 355.13a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM307.16 376.5a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM267.56 387.59a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM226.44 387.59a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM186.84 376.5a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM151.71 355.13a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM123.64 325.08a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM104.72 288.57a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM96.35 248.3a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM99.16 207.28a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM112.93 168.53a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM136.64 134.93a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM168.54 108.98a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM206.26 92.6a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/><path class="isin" style="--i:9" d="M85.69 312.76L80.67 300.09L41.93 310.46A11.5 11.5 0 0 0 50.35 331.72Z"/><path class="isin" style="--i:8" d="M73.61 274.45L71.43 260.99L31.36 262.8A11.5 11.5 0 0 0 35.02 285.37Z"/><path class="isin" style="--i:7" d="M70.03 234.43L70.8 220.82L31.28 213.98A11.5 11.5 0 0 0 30 236.82Z"/><path class="isin" style="--i:6" d="M75.14 194.58L78.8 181.45L41.68 166.29A11.5 11.5 0 0 0 35.53 188.31Z"/><path class="isin" style="--i:5" d="M88.68 156.75L95.08 144.72L62.08 121.94A11.5 11.5 0 0 0 51.34 142.13Z"/><path class="isin" style="--i:4" d="M110.03 122.72L118.87 112.34L91.52 83.01A11.5 11.5 0 0 0 76.7 100.42Z"/><path class="isin" style="--i:3" d="M138.19 94.07L149.05 85.82L128.64 51.3A11.5 11.5 0 0 0 110.43 65.13Z"/><path class="isin" style="--i:2" d="M171.85 72.13L184.22 66.41L171.7 28.31A11.5 11.5 0 0 0 150.95 37.9Z"/><path class="isin" style="--i:1" d="M209.43 57.92L222.74 55L218.7 15.1A11.5 11.5 0 0 0 196.36 20.01Z"/><path class="isin" style="--i:0" d="M249.18 52.12L262.82 52.12L267.43 12.29A11.5 11.5 0 0 0 244.57 12.29Z"/><path class="isin" style="--i:1" d="M289.26 55L302.57 57.92L315.64 20.01A11.5 11.5 0 0 0 293.3 15.1Z"/><path class="isin" style="--i:2" d="M327.78 66.41L340.15 72.13L361.05 37.9A11.5 11.5 0 0 0 340.3 28.31Z"/><path class="isin" style="--i:3" d="M362.95 85.82L373.81 94.07L401.57 65.13A11.5 11.5 0 0 0 383.36 51.3Z"/><path class="isin" style="--i:4" d="M393.13 112.34L401.97 122.72L435.3 100.42A11.5 11.5 0 0 0 420.48 83.01Z"/><path class="isin" style="--i:5" d="M416.92 144.72L423.32 156.75L460.66 142.13A11.5 11.5 0 0 0 449.92 121.94Z"/><path class="isin" style="--i:6" d="M433.2 181.45L436.86 194.58L476.47 188.31A11.5 11.5 0 0 0 470.32 166.29Z"/><path class="isin" style="--i:7" d="M441.2 220.82L441.97 234.43L482 236.82A11.5 11.5 0 0 0 480.72 213.98Z"/><path class="isin" style="--i:8" d="M440.57 260.99L438.39 274.45L476.98 285.37A11.5 11.5 0 0 0 480.64 262.8Z"/><path class="isin" style="--i:9" d="M431.33 300.09L426.31 312.76L461.65 331.72A11.5 11.5 0 0 0 470.07 310.46Z"/><path d="M385.21 371.8A186 186 0 0 1 126.79 371.8C106.79 351.8 55.47 346.41 31.47 352.41C61.47 412.41 150 458 240 458L234 496H278L272 458C362 458 450.53 412.41 480.53 352.41C456.53 346.41 405.21 351.8 385.21 371.8Z"/><path fill-rule="evenodd" d="M264 116C306 164 330 200 330 244C330 284 298 306 256 306C214 306 182 284 182 244C182 212 200 194 215 168C221 187 229 195 239 194C252 176 250 146 264 116ZM256 213L264.31 238.57L291.19 238.57L269.44 254.37L277.75 279.93L256 264.13L234.25 279.93L242.56 254.37L220.81 238.57L247.69 238.57Z"/><path d="M176 312H336C330 336 300 347 256 347C212 347 182 336 176 312Z"/></svg></div><b>23</b>
+    <small>Çorum</small><small data-en="The Republic">Cumhuriyet</small><small>Elazığ</small>
+  </div>
+  <section class="giris">
+    <h1 data-en="We make games from Anatolia.">Anadolu'dan oyunlar yapıyoruz.</h1>
     <div>
-      <span class="rozet"><i></i><span data-tr="Bağımsız oyun stüdyosu" data-en="Independent game studio">Bağımsız oyun stüdyosu</span></span>
-      <h1 data-tr="Küçük stüdyo,<br><em>büyük keyif.</em>" data-en="Small studio,<br><em>big fun.</em>">Küçük stüdyo,<br><em>büyük keyif.</em></h1>
-      <p class="alt" data-tr="1Nine2Three, sıcak, renkli ve elde yapılmış mobil oyunlar geliştirir. Her pikseli özenle çizer, her dengeyi oyuncularımızı dinleyerek kurarız." data-en="1Nine2Three makes warm, colorful, handcrafted mobile games. We draw every pixel with care and tune every system by listening to our players.">1Nine2Three, sıcak, renkli ve elde yapılmış mobil oyunlar geliştirir. Her pikseli özenle çizer, her dengeyi oyuncularımızı dinleyerek kurarız.</p>
-      <div class="dugmeler">
-        <a class="dg ana" href="#oyunlar"><span data-tr="Oyunlarımızı keşfet" data-en="Explore our games">Oyunlarımızı keşfet</span> →</a>
-        <a class="dg ikinci" href="#iletisim" data-tr="Bize yaz" data-en="Get in touch">Bize yaz</a>
-      </div>
+      <p data-en="1Nine2Three is a small, independent game studio from Türkiye. Our first game is out now.">1Nine2Three, Türkiye'den küçük ve bağımsız bir oyun stüdyosu. İlk oyunumuz yayında.</p>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.gokhan.tursu" target="_blank" rel="noopener"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="#00d7fe" d="M48 59c-6 6-9 16-9 28v338c0 12 3 22 9 28l2 2 190-190v-4L50 57z"/><path fill="#ffce00" d="M303 328l-63-63v-4l63-63 1 1 75 43c21 12 21 32 0 44l-75 43z"/><path fill="#ff3a44" d="M304 327l-64-64L48 455c7 8 19 9 32 1l224-129"/><path fill="#00f076" d="M304 199L80 71c-13-8-25-7-32 1l192 191z"/></svg><span data-en="Get it on Google Play">Google Play'den indir</span></a>
     </div>
-    <div class="vitrin-tel">
-      <div class="tel"><img src="img/t-dukkan.jpg" alt="Turşu İmparatorluğu dükkân ekranı" width="480" height="1040"></div>
-      <div class="yuzen y1"><b>🥒</b><span data-tr="20+ turşu sebzesi" data-en="20+ pickle veggies">20+ turşu sebzesi</span></div>
-      <div class="yuzen y2"><b>✨</b><span data-tr="Gizli İskilip Turşusu" data-en="Secret İskilip Pickle">Gizli İskilip Turşusu</span></div>
+  </section>
+</div>
+
+<section class="oyun" id="oyun">
+  <div class="oyun-ust">
+    <div class="ad">
+      <img src="tursu-ikon.png" alt="" width="132" height="132">
+      <div><h2 data-en="Pickle Empire">Turşu İmparatorluğu</h2><p data-en="Idle shop game for Android, free to play">Android için işletme oyunu, ücretsiz</p></div>
     </div>
+    <div class="anlat">
+      <p data-en="You start with a single jar in a neighborhood shop. You get the brine right, collect secret recipes and carry your brand city by city across Anatolia.">Mahalle dükkânında tek bir kavanozla başlıyorsun. Salamurayı tutturuyor, gizli tarifleri topluyor, markanı şehir şehir Anadolu'ya yayıyorsun.</p>
+      <p data-en="Ads are optional: you only watch one when you want the bonus. The game itself is in Turkish.">Reklam izlemek isteğe bağlı, yalnızca ek ödül istediğinde açılır.</p>
+    </div>
+  </div>
+  <div class="serit" tabindex="0" role="region" aria-label="Oyundan ekranlar">
+    <figure><img src="ekran-dukkan.jpg" alt="Neon tabelalı turşu dükkânı ve müşteriler" width="640" height="1387"><figcaption><t data-en="Your shop">Dükkânın</t><span data-en="Shelves, customers and a sign with your words on it">Raflar, müşteriler ve üstünde senin sözün yazan tabela</span></figcaption></figure>
+    <figure><img src="ekran-anit.jpg" alt="Tamamlanmış Turşu Sebili anıtı" width="640" height="1387" loading="lazy"><figcaption><t data-en="Empire Monument">İmparatorluk Anıtı</t><span data-en="A pickle fountain you raise floor by floor">Kat kat yükselttiğin bir turşu sebili</span></figcaption></figure>
+    <figure><img src="ekran-ambalaj.jpg" alt="Ambalaj Atölyesi'nde ceviz sandıkta kavanoz" width="640" height="1387" loading="lazy"><figcaption><t data-en="Packaging Workshop">Ambalaj Atölyesi</t><span data-en="Labels, bows, seals and gift boxes">Etiket, kurdele, mühür ve hediye kutusu</span></figcaption></figure>
+    <figure><img src="ekran-yagmur.jpg" alt="Turşu Yağmuru mini oyunu" width="640" height="1387" loading="lazy"><figcaption><t data-en="Pickle Rain">Turşu Yağmuru</t><span data-en="A quick reflex game with a weekly leaderboard">Haftalık sıralaması olan hızlı bir refleks oyunu</span></figcaption></figure>
+    <figure><img src="ekran-takim.jpg" alt="Kış Masalı süs takımı" width="640" height="1387" loading="lazy"><figcaption><t data-en="Decoration sets">Süs takımları</t><span data-en="Eight sets, from a village garden to a winter tale">Köy Bahçesi'nden Kış Masalı'na sekiz takım</span></figcaption></figure>
+    <figure><img src="ekran-defter.jpg" alt="Turşu koleksiyon defteri" width="640" height="1387" loading="lazy"><figcaption><t data-en="Pickle book">Turşu defteri</t><span data-en="Every pickle you discover goes in here">Keşfettiğin her turşu buraya yazılır</span></figcaption></figure>
   </div>
 </section>
 
-<!-- OYUNLAR -->
-<section id="oyunlar">
-  <div class="kap">
-    <div class="bas gor">
-      <span class="ust-yazi" data-tr="Oyunlarımız" data-en="Our games">Oyunlarımız</span>
-      <h2 data-tr="Elimizden çıkanlar" data-en="What we've made">Elimizden çıkanlar</h2>
-      <p data-tr="Şimdilik tek bir oyunumuz var; ama mutfakta yenileri pişiyor." data-en="Just one game for now, but more are cooking in the kitchen.">Şimdilik tek bir oyunumuz var; ama mutfakta yenileri pişiyor.</p>
-    </div>
-
-    <article class="oyun gor">
-      <div class="oyun-sol">
-        <div class="oyun-bas">
-          <img src="img/tursu-ikon.png" alt="Turşu İmparatorluğu simgesi" width="84" height="84">
-          <div>
-            <h3>Turşu İmparatorluğu</h3>
-            <span data-tr="Boşta işletme · Android" data-en="Idle tycoon · Android">Boşta işletme · Android</span>
-          </div>
-        </div>
-        <p data-tr="Mahalle bakkalındaki tek bir kavanozdan Anadolu'nun dört bir yanına yayılan bir turşu imparatorluğuna! Reçeteni kur, salamurayı ayarla, nadir ve Mitik turşuların peşine düş, şehir şehir şube aç." data-en="From a single jar in a neighborhood shop to a pickle empire across Anatolia! Craft recipes, tune your brine, chase rare and Mythic pickles, and open branches city by city.">Mahalle bakkalındaki tek bir kavanozdan Anadolu'nun dört bir yanına yayılan bir turşu imparatorluğuna! Reçeteni kur, salamurayı ayarla, nadir ve Mitik turşuların peşine düş, şehir şehir şube aç.</p>
-        <div class="etiketler">
-          <span data-tr="🫙 Reçete & salamura" data-en="🫙 Recipes & brine">🫙 Reçete & salamura</span>
-          <span data-tr="📖 Koleksiyon defteri" data-en="📖 Collection book">📖 Koleksiyon defteri</span>
-          <span data-tr="🌧️ Turşu Yağmuru mini oyunu" data-en="🌧️ Pickle Rain mini-game">🌧️ Turşu Yağmuru mini oyunu</span>
-          <span data-tr="🏆 Haftalık sıralama" data-en="🏆 Weekly leaderboard">🏆 Haftalık sıralama</span>
-        </div>
-        <div class="ozellik">
-          <div><b>🗺️</b><span data-tr="Anadolu haritasında 8 şehir, her birinin yöresel sebzesi" data-en="8 cities on the Anatolia map, each with a regional veggie">Anadolu haritasında 8 şehir, her birinin yöresel sebzesi</span></div>
-          <div><b>🍷</b><span data-tr="Yıllandırma mahzeni ve kiler" data-en="Aging cellar and pantry">Yıllandırma mahzeni ve kiler</span></div>
-          <div><b>👨‍🍳</b><span data-tr="Usta kadrosu ve atölye" data-en="Master crew and workshop">Usta kadrosu ve atölye</span></div>
-          <div><b>🤝</b><span data-tr="Komşularla hediyeleş" data-en="Trade gifts with neighbors">Komşularla hediyeleş</span></div>
-        </div>
-        <a class="play" href="https://play.google.com/store/apps/details?id=com.gokhan.tursu" target="_blank" rel="noopener">
-          <svg viewBox="0 0 512 512" aria-hidden="true"><path fill="#00d7fe" d="M48 59c-6 6-9 16-9 28v338c0 12 3 22 9 28l2 2 190-190v-4L50 57z"/><path fill="#ffce00" d="M303 328l-63-63v-4l63-63 1 1 75 43c21 12 21 32 0 44l-75 43z"/><path fill="#ff3a44" d="M304 327l-64-64L48 455c7 8 19 9 32 1l224-129"/><path fill="#00f076" d="M304 199L80 71c-13-8-25-7-32 1l192 191z"/></svg>
-          <span><small data-tr="Hemen indir" data-en="Get it on">Hemen indir</small><strong>Google Play</strong></span>
-        </a>
-        <a class="oyun-alt-link" href="https://gokhangnccn.github.io/tursu-gizlilik/" data-tr="Gizlilik politikası →" data-en="Privacy policy →">Gizlilik politikası →</a>
-      </div>
-      <div class="oyun-sag">
-        <button class="ok sol" aria-label="Önceki" data-yon="-1">‹</button>
-        <div class="serit" id="serit">
-          <figure><img src="img/t-dukkan.jpg" alt="" loading="lazy"><figcaption data-tr="Dükkânın" data-en="Your shop">Dükkânın</figcaption></figure>
-          <figure><img src="img/t-yagmur.jpg" alt="" loading="lazy"><figcaption data-tr="Turşu Yağmuru" data-en="Pickle Rain">Turşu Yağmuru</figcaption></figure>
-          <figure><img src="img/t-defter.jpg" alt="" loading="lazy"><figcaption data-tr="Koleksiyon defteri" data-en="Collection book">Koleksiyon defteri</figcaption></figure>
-          <figure><img src="img/t-iskilip.jpg" alt="" loading="lazy"><figcaption data-tr="Efsane İskilip" data-en="Legendary İskilip">Efsane İskilip</figcaption></figure>
-          <figure><img src="img/t-atolye.jpg" alt="" loading="lazy"><figcaption data-tr="Atölye" data-en="Workshop">Atölye</figcaption></figure>
-        </div>
-        <button class="ok sag" aria-label="Sonraki" data-yon="1">›</button>
-      </div>
-    </article>
-
-    <div class="yakinda">
-      <div class="yk gor"><div class="soru" style="background:rgba(255,201,64,.14);color:var(--altin)">?</div><h4 data-tr="Yeni oyun · yakında" data-en="New game · coming soon">Yeni oyun · yakında</h4><p data-tr="Mutfakta pişiyor. Kokusu yakında gelir." data-en="Cooking in the kitchen. You'll smell it soon.">Mutfakta pişiyor. Kokusu yakında gelir.</p></div>
-      <div class="yk gor"><div class="soru" style="background:rgba(155,123,255,.14);color:var(--mor)">?</div><h4 data-tr="Yeni oyun · yakında" data-en="New game · coming soon">Yeni oyun · yakında</h4><p data-tr="Kâğıt üzerinde çizimler, ekranda ilk adımlar." data-en="Sketches on paper, first steps on screen.">Kâğıt üzerinde çizimler, ekranda ilk adımlar.</p></div>
-      <div class="yk gor"><div class="soru" style="background:rgba(255,107,91,.14);color:var(--mercan)">?</div><h4 data-tr="Senin fikrin?" data-en="Your idea?">Senin fikrin?</h4><p data-tr="Oynamak istediğin bir oyun varsa bize yaz." data-en="If there's a game you'd love to play, tell us.">Oynamak istediğin bir oyun varsa bize yaz.</p></div>
-    </div>
+<section class="hikaye" id="ad">
+  <div class="amb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 512 524" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M82 238a174 174 0 1 0 348 0a174 174 0 1 0 -348 0ZM128 238a128 128 0 1 0 256 0a128 128 0 1 0 -256 0ZM247 87a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM287.74 92.6a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM325.46 108.98a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM357.36 134.93a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM381.07 168.53a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM394.84 207.28a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM397.65 248.3a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM389.28 288.57a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM370.36 325.08a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM342.29 355.13a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM307.16 376.5a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM267.56 387.59a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM226.44 387.59a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM186.84 376.5a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM151.71 355.13a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM123.64 325.08a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM104.72 288.57a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM96.35 248.3a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM99.16 207.28a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM112.93 168.53a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM136.64 134.93a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM168.54 108.98a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM206.26 92.6a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/><path d="M85.69 312.76L80.67 300.09L41.93 310.46A11.5 11.5 0 0 0 50.35 331.72ZM73.61 274.45L71.43 260.99L31.36 262.8A11.5 11.5 0 0 0 35.02 285.37ZM70.03 234.43L70.8 220.82L31.28 213.98A11.5 11.5 0 0 0 30 236.82ZM75.14 194.58L78.8 181.45L41.68 166.29A11.5 11.5 0 0 0 35.53 188.31ZM88.68 156.75L95.08 144.72L62.08 121.94A11.5 11.5 0 0 0 51.34 142.13ZM110.03 122.72L118.87 112.34L91.52 83.01A11.5 11.5 0 0 0 76.7 100.42ZM138.19 94.07L149.05 85.82L128.64 51.3A11.5 11.5 0 0 0 110.43 65.13ZM171.85 72.13L184.22 66.41L171.7 28.31A11.5 11.5 0 0 0 150.95 37.9ZM209.43 57.92L222.74 55L218.7 15.1A11.5 11.5 0 0 0 196.36 20.01ZM249.18 52.12L262.82 52.12L267.43 12.29A11.5 11.5 0 0 0 244.57 12.29ZM289.26 55L302.57 57.92L315.64 20.01A11.5 11.5 0 0 0 293.3 15.1ZM327.78 66.41L340.15 72.13L361.05 37.9A11.5 11.5 0 0 0 340.3 28.31ZM362.95 85.82L373.81 94.07L401.57 65.13A11.5 11.5 0 0 0 383.36 51.3ZM393.13 112.34L401.97 122.72L435.3 100.42A11.5 11.5 0 0 0 420.48 83.01ZM416.92 144.72L423.32 156.75L460.66 142.13A11.5 11.5 0 0 0 449.92 121.94ZM433.2 181.45L436.86 194.58L476.47 188.31A11.5 11.5 0 0 0 470.32 166.29ZM441.2 220.82L441.97 234.43L482 236.82A11.5 11.5 0 0 0 480.72 213.98ZM440.57 260.99L438.39 274.45L476.98 285.37A11.5 11.5 0 0 0 480.64 262.8ZM431.33 300.09L426.31 312.76L461.65 331.72A11.5 11.5 0 0 0 470.07 310.46ZM385.21 371.8A186 186 0 0 1 126.79 371.8C106.79 351.8 55.47 346.41 31.47 352.41C61.47 412.41 150 458 240 458L234 496H278L272 458C362 458 450.53 412.41 480.53 352.41C456.53 346.41 405.21 351.8 385.21 371.8Z"/><path fill-rule="evenodd" d="M264 116C306 164 330 200 330 244C330 284 298 306 256 306C214 306 182 284 182 244C182 212 200 194 215 168C221 187 229 195 239 194C252 176 250 146 264 116ZM256 213L264.31 238.57L291.19 238.57L269.44 254.37L277.75 279.93L256 264.13L234.25 279.93L242.56 254.37L220.81 238.57L247.69 238.57Z"/><path d="M176 312H336C330 336 300 347 256 347C212 347 182 336 176 312Z"/></svg></div>
+  <div>
+    <h2 data-en="Two hometowns, one year.">İki memleket, bir yıl.</h2>
+    <p data-en="19 is the license plate code of Çorum, 23 is Elazığ. Side by side they make 1923, the year the Republic of Türkiye was founded. Our name says it, our emblem draws it.">19 Çorum'un, 23 Elazığ'ın plakası. Yan yana gelince 1923, Cumhuriyet'in kurulduğu yıl. Adımız bunu söylüyor, amblemimiz bunu çiziyor.</p>
+    <dl>
+      <div><dt data-en="Sun disc">Güneş kursu</dt><dd data-en="From the Hittite sun disc found at Alacahöyük, Çorum. Ours has 19 rays.">Çorum Alacahöyük'te bulunan Hitit güneş kursundan. Amblemde 19 ışını var.</dd></div>
+      <div><dt data-en="Flame">Çıra</dt><dd data-en="From Çayda Çıra, the Elazığ folk dance performed with candles on plates. The ring around it has 23 holes.">Mumlu tabaklarla oynanan Elazığ halk oyunu çayda çıradan. Çevresindeki halkada 23 delik var.</dd></div>
+      <div><dt data-en="Star">Yıldız</dt><dd data-en="The Republic, at the heart of the flame.">Cumhuriyet, alevin tam ortasında.</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- HAKKIMIZDA -->
-<section id="hakkimizda">
-  <div class="kap">
-    <div class="bas gor">
-      <span class="ust-yazi" data-tr="Hakkımızda" data-en="About us">Hakkımızda</span>
-      <h2 data-tr="Oyunu oyuncuyla birlikte yaparız" data-en="We make games with our players">Oyunu oyuncuyla birlikte yaparız</h2>
-      <p data-tr="1Nine2Three Türkiye'den küçük, bağımsız bir stüdyo. Hızlı güncellemeler, dürüst denge ve sıcak bir dünya: bütün tarifimiz bu." data-en="1Nine2Three is a small, independent studio from Türkiye. Fast updates, honest balance and a warm world: that's our whole recipe.">1Nine2Three Türkiye'den küçük, bağımsız bir stüdyo. Hızlı güncellemeler, dürüst denge ve sıcak bir dünya: bütün tarifimiz bu.</p>
-    </div>
-    <div class="degerler">
-      <div class="deger gor"><div class="ik" style="background:rgba(63,191,107,.15)">🎨</div><h3 data-tr="Elde yapılmış" data-en="Handcrafted">Elde yapılmış</h3><p data-tr="Karakterler, kavanozlar, etiketler… Hepsi oyun içinde tek tek çizilir; hazır paket yok." data-en="Characters, jars, labels… all drawn one by one in-game; no asset packs.">Karakterler, kavanozlar, etiketler… Hepsi oyun içinde tek tek çizilir; hazır paket yok.</p></div>
-      <div class="deger gor"><div class="ik" style="background:rgba(255,201,64,.15)">⚖️</div><h3 data-tr="Adil oyun" data-en="Fair play">Adil oyun</h3><p data-tr="Her şey oynayarak kazanılır. Reklam izlemek isteğe bağlıdır, her zaman ödüllüdür." data-en="Everything can be earned by playing. Watching ads is optional and always rewarded.">Her şey oynayarak kazanılır. Reklam izlemek isteğe bağlıdır, her zaman ödüllüdür.</p></div>
-      <div class="deger gor"><div class="ik" style="background:rgba(155,123,255,.15)">💬</div><h3 data-tr="Dinleyen ekip" data-en="We listen">Dinleyen ekip</h3><p data-tr="Oyun içi destekten gelen her mesaj okunur; güncellemelerin çoğu oyuncu fikirlerinden doğar." data-en="Every in-game support message is read; most updates are born from player ideas.">Oyun içi destekten gelen her mesaj okunur; güncellemelerin çoğu oyuncu fikirlerinden doğar.</p></div>
-    </div>
-    <div class="sayilar gor">
-      <div class="sayi"><b>1</b><span data-tr="yayında oyun" data-en="live game">yayında oyun</span></div>
-      <div class="sayi"><b>20+</b><span data-tr="turşu sebzesi" data-en="pickle veggies">turşu sebzesi</span></div>
-      <div class="sayi"><b>8</b><span data-tr="Anadolu şehri" data-en="Anatolian cities">Anadolu şehri</span></div>
-      <div class="sayi"><b>60+</b><span data-tr="güncelleme" data-en="updates">güncelleme</span></div>
-    </div>
-  </div>
-</section>
 
-<!-- İLETİŞİM -->
-<section id="iletisim">
-  <div class="kap">
-    <div class="iletisim gor">
-      <span class="ust-yazi" data-tr="İletişim" data-en="Contact">İletişim</span>
-      <h2 data-tr="Merhaba demek için" data-en="Say hello">Merhaba demek için</h2>
-      <p data-tr="Destek, iş birliği ya da sadece bir oyun fikri. Bize e-posta at, en kısa sürede dönelim." data-en="Support, partnerships or just a game idea. Drop us an email and we'll get back soon.">Destek, iş birliği ya da sadece bir oyun fikri. Bize e-posta at, en kısa sürede dönelim.</p>
-      <div class="eposta"><a href="mailto:uzaybilimcilik@gmail.com" id="ep">uzaybilimcilik@gmail.com</a><button id="kopya" data-tr="Kopyala" data-en="Copy">Kopyala</button></div>
-    </div>
-  </div>
-</section>
 </main>
-
-<footer>
-  <div class="kap alt">
-    <span>© <span id="yil">2026</span> 1Nine2Three · <span data-tr="Türkiye'de sevgiyle yapıldı" data-en="Made with love in Türkiye">Türkiye'de sevgiyle yapıldı</span></span>
+<div class="kara">
+  <section class="ilet" id="iletisim">
+    <h2 data-en="Write to us.">Bize yaz.</h2>
+    <p data-en="Got a problem in the game, an idea or a partnership in mind? Send it here.">Oyunda bir sorun, aklında bir fikir ya da iş birliği varsa buraya gönder.</p>
+    <a class="posta" href="mailto:uzaybilimcilik@gmail.com">uzaybilimcilik@gmail.com</a>
+  </section>
+  <footer>
+    <div class="simge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 256a244 244 0 1 0 488 0a244 244 0 1 0 -488 0ZM60 256a196 196 0 1 0 392 0a196 196 0 1 0 -392 0Z"/><g transform="translate(256 256) scale(1.36) translate(-256 -232)"><path fill-rule="evenodd" d="M264 116C306 164 330 200 330 244C330 284 298 306 256 306C214 306 182 284 182 244C182 212 200 194 215 168C221 187 229 195 239 194C252 176 250 146 264 116ZM256 210L264.98 237.64L294.04 237.64L270.53 254.72L279.51 282.36L256 265.28L232.49 282.36L241.47 254.72L217.96 237.64L247.02 237.64Z"/><path d="M176 312H336C330 336 300 347 256 347C212 347 182 336 176 312Z"/></g></svg></div>
     <nav>
       <a href="https://play.google.com/store/apps/details?id=com.gokhan.tursu" target="_blank" rel="noopener">Google Play</a>
-      <a href="https://gokhangnccn.github.io/tursu-gizlilik/" data-tr="Gizlilik" data-en="Privacy">Gizlilik</a>
-      <a href="#iletisim" data-tr="İletişim" data-en="Contact">İletişim</a>
+      <a href="https://gokhangnccn.github.io/tursu-gizlilik/" data-en="Privacy" data-en-href="https://gokhangnccn.github.io/tursu-gizlilik/en.html">Gizlilik</a>
+      <a href="https://gokhangnccn.github.io/tursu-gizlilik/hesap-silme.html" data-en="Delete account">Hesap silme</a>
     </nav>
-  </div>
-</footer>
-
-<div class="kutu" id="kutu"><img alt=""></div>
+    <span>© 2026 1Nine2Three</span>
+  </footer>
+</div>
 
 <script>
-// üst çubuk
-const ust=document.getElementById('ust');
-const kay=()=>ust.classList.toggle('dolu',scrollY>20);addEventListener('scroll',kay,{passive:true});kay();
-document.querySelectorAll('nav.ana a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav.ana').classList.remove('acik')));
-// dil
+// Dil: Türkçe metin sayfanın kendisinde, İngilizcesi data-en'de
+const metin=[...document.querySelectorAll('[data-en]')];
+metin.forEach(e=>{e.dataset.tr=e.textContent;if(e.dataset.enHref)e.dataset.trHref=e.href});
 function dil(d){
   document.documentElement.lang=d;
-  document.querySelectorAll('[data-'+d+']').forEach(e=>e.innerHTML=e.dataset[d]);
-  document.querySelectorAll('.dil button').forEach(b=>b.classList.toggle('aktif',b.dataset.dil===d));
-  try{localStorage.setItem('dil',d)}catch(e){}
+  metin.forEach(e=>{e.textContent=e.dataset[d];if(e.dataset.enHref)e.href=e.dataset[d+'Href']});
+  document.querySelectorAll('.dil button').forEach(b=>{b.classList.toggle('aktif',b.dataset.dil===d);b.setAttribute('aria-pressed',b.dataset.dil===d)});
 }
-document.querySelectorAll('.dil button').forEach(b=>b.onclick=()=>dil(b.dataset.dil));
-let kayitli=null;try{kayitli=localStorage.getItem('dil')}catch(e){}
-dil(kayitli||((navigator.language||'tr').startsWith('tr')?'tr':'en'));
-// ekran görüntüsü şeridi
-const serit=document.getElementById('serit');
-document.querySelectorAll('.ok').forEach(b=>b.onclick=()=>serit.scrollBy({left:b.dataset.yon*218,behavior:'smooth'}));
-// büyük görsel
-const kutu=document.getElementById('kutu');
-serit.querySelectorAll('img').forEach(i=>i.onclick=()=>{kutu.firstElementChild.src=i.src;kutu.classList.add('acik')});
-kutu.onclick=()=>kutu.classList.remove('acik');
-addEventListener('keydown',e=>{if(e.key==='Escape')kutu.classList.remove('acik')});
-// e-posta kopyala
-document.getElementById('kopya').onclick=function(){
-  navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('ep').textContent);
-  const eski=this.textContent;this.textContent='✓';setTimeout(()=>this.textContent=eski,1400);
-};
-// görünce belir
-const io=new IntersectionObserver(g=>g.forEach(x=>{if(x.isIntersecting){x.target.classList.add('tam');io.unobserve(x.target)}}),{threshold:.12});
-document.querySelectorAll('.gor').forEach(e=>io.observe(e));
-document.getElementById('yil').textContent=new Date().getFullYear();
+document.querySelectorAll('.dil button').forEach(b=>b.onclick=()=>{dil(b.dataset.dil);try{localStorage.setItem('dil',b.dataset.dil)}catch(e){}});
+let secili=null;try{secili=localStorage.getItem('dil')}catch(e){}
+dil(secili||((navigator.language||'tr').startsWith('tr')?'tr':'en'));
 </script>
 </body>
 </html>
